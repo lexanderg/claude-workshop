@@ -1,0 +1,4 @@
+node_modules/
+.devtoolrc
+*.log
+.DS_Store

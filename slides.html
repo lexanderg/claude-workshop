@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code Workshop: From Zero to AI-Powered Development</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #1a1b2e;
+  --bg-light: #232440;
+  --text: #e8e8f0;
+  --accent: #6bb8ff;
+  --green: #7ec97e;
+  --orange: #f0a55a;
+  --red: #f06060;
+  --purple: #b48eff;
+  --dim: #8888aa;
+}
+.reveal {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 28px;
+  color: var(--text);
+}
+.reveal .slides { text-align: left; }
+.reveal .slides section { background: var(--bg); }
+.reveal h1, .reveal h2, .reveal h3 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+.reveal h1 { font-size: 2.2em; }
+.reveal h2 { font-size: 1.6em; margin-bottom: 0.6em; }
+.reveal h3 { font-size: 1.2em; color: var(--accent); }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li {
+  padding: 0.3em 0;
+  padding-left: 1.4em;
+  position: relative;
+  font-size: 0.92em;
+}
+.reveal ul li::before {
+  content: "\25B8";
+  color: var(--accent);
+  position: absolute;
+  left: 0;
+}
+.reveal code, .reveal pre code {
+  font-family: 'JetBrains Mono', monospace;
+}
+.reveal pre {
+  width: 100%;
+  margin: 0.8em 0;
+  box-shadow: none;
+}
+.reveal pre code {
+  background: #0d0e1a;
+  border-radius: 8px;
+  padding: 1em 1.2em;
+  font-size: 0.72em;
+  line-height: 1.5;
+  max-height: 480px;
+  border: 1px solid #2a2b4a;
+}
+.reveal code:not(pre code) {
+  background: #2a2b4a;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.88em;
+  color: var(--green);
+}
+.reveal .accent { color: var(--accent); }
+.reveal .green { color: var(--green); }
+.reveal .orange { color: var(--orange); }
+.reveal .red { color: var(--red); }
+.reveal .purple { color: var(--purple); }
+.reveal .dim { color: var(--dim); font-size: 0.8em; }
+
+/* Title slide */
+.title-slide h1 { font-size: 2.4em; line-height: 1.15; margin-bottom: 0.2em; }
+.title-slide .subtitle { font-size: 1.1em; color: var(--accent); margin-bottom: 1.5em; }
+.title-slide .meta { font-size: 0.7em; color: var(--dim); }
+
+/* Section headers */
+.section-header {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+.section-header h2 { font-size: 2em; text-align: center; }
+.section-header .badge {
+  display: inline-block;
+  padding: 0.2em 0.8em;
+  border-radius: 20px;
+  font-size: 0.6em;
+  font-weight: 600;
+  margin-top: 0.5em;
+}
+.badge-beginner { background: #1a4a1a; color: var(--green); border: 1px solid var(--green); }
+.badge-intermediate { background: #4a3a1a; color: var(--orange); border: 1px solid var(--orange); }
+.badge-advanced { background: #3a1a4a; color: var(--purple); border: 1px solid var(--purple); }
+.badge-all { background: #1a2a4a; color: var(--accent); border: 1px solid var(--accent); }
+
+/* Two column layout */
+.columns { display: flex; gap: 2em; margin-top: 0.8em; }
+.columns .col { flex: 1; }
+.columns .col h3 { margin-bottom: 0.4em; }
+
+/* Diagram / flow boxes */
+.flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  margin: 1.2em 0;
+  flex-wrap: wrap;
+}
+.flow .box {
+  background: var(--bg-light);
+  border: 1px solid #3a3b5a;
+  border-radius: 8px;
+  padding: 0.5em 1em;
+  font-size: 0.8em;
+  text-align: center;
+  font-weight: 600;
+}
+.flow .box.active { border-color: var(--accent); color: var(--accent); }
+.flow .arrow { color: var(--dim); font-size: 1.2em; }
+
+/* Checkpoint boxes */
+.checkpoint {
+  background: #1a2a1a;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  padding: 0.8em 1.2em;
+  margin-top: 1em;
+  font-size: 0.85em;
+}
+.checkpoint::before {
+  content: "CHECKPOINT";
+  display: block;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 0.75em;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.3em;
+}
+
+/* Demo label */
+.demo-label {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.3em 1em;
+  border-radius: 6px;
+  font-size: 0.9em;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.8em;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Hands-on label */
+.handson-label {
+  display: inline-block;
+  background: #1a3a5a;
+  color: var(--accent);
+  font-weight: 700;
+  padding: 0.3em 1em;
+  border-radius: 6px;
+  font-size: 0.9em;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.8em;
+}
+
+/* Timer display */
+.timer {
+  position: absolute;
+  bottom: 1em;
+  right: 1.5em;
+  color: var(--dim);
+  font-size: 0.65em;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Checklist style */
+.checklist li::before { content: "\2610"; color: var(--accent); }
+.checklist li.done::before { content: "\2611"; color: var(--green); }
+
+/* Progress tracker (section 7) */
+.progress-track {
+  display: flex;
+  gap: 1em;
+  margin-top: 1em;
+}
+.progress-track .cp {
+  flex: 1;
+  background: var(--bg-light);
+  border-radius: 8px;
+  padding: 1em;
+  border: 1px solid #3a3b5a;
+}
+.progress-track .cp h3 { margin-top: 0; font-size: 0.95em; }
+.progress-track .cp p { font-size: 0.75em; color: var(--dim); margin: 0; }
+
+/* Override reveal defaults */
+.reveal .slide-number { font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+.reveal .controls .controls-arrow { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+
+/* Table styling */
+.reveal table {
+  border-collapse: collapse;
+  margin: 0.8em 0;
+  font-size: 0.82em;
+  width: 100%;
+}
+.reveal table th {
+  background: var(--bg-light);
+  color: var(--accent);
+  padding: 0.5em 0.8em;
+  text-align: left;
+  border-bottom: 2px solid var(--accent);
+}
+.reveal table td {
+  padding: 0.4em 0.8em;
+  border-bottom: 1px solid #2a2b4a;
+}
+
+/* Emoji/icon sizing */
+.icon { font-size: 1.5em; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ==================== SECTION 1: WELCOME ==================== -->
+
+<!-- Slide 1: Title -->
+<section class="title-slide" data-background-gradient="linear-gradient(135deg, #1a1b2e 0%, #0d1025 50%, #1a2040 100%)">
+  <h1>Claude Code Workshop</h1>
+  <div class="subtitle">From Zero to AI-Powered Development</div>
+  <p style="font-size:0.85em; color:var(--dim); margin-top:2em;">2 Hours &middot; Hands-On &middot; All Levels</p>
+  <p style="font-size:0.7em; color:var(--dim); margin-top:0.5em;">Open your terminal while we get started</p>
+  <aside class="notes">Welcome everyone. Have them open their terminals while you speak.</aside>
+</section>
+
+<!-- Slide 2: Audience Poll -->
+<section>
+  <h2>Who's in the Room?</h2>
+  <ul>
+    <li>Raise your hand: used <strong>any</strong> AI coding tool?</li>
+    <li>Keep it up: used <strong>Claude</strong> (chat or API)?</li>
+    <li>Still up? Used <strong>Claude Code</strong> in the terminal?</li>
+  </ul>
+  <p class="dim" style="margin-top:2em;">This helps us calibrate the session for everyone.</p>
+  <aside class="notes">Typically 80% AI tools, 40% Claude, 10% Claude Code. Adjust depth accordingly.</aside>
+</section>
+
+<!-- Slide 3: What is Claude Code? -->
+<section>
+  <h2>Claude Code: Your AI Teammate in the Terminal</h2>
+  <ul>
+    <li>Not autocomplete &mdash; a full <span class="accent">agent</span> that reads, writes, and runs code</li>
+    <li>Lives in your terminal, works with your existing tools</li>
+    <li>Understands your <span class="accent">entire project</span>, not just one file</li>
+    <li>Configurable: teach it your standards and workflows</li>
+  </ul>
+  <aside class="notes">Emphasize the shift from "AI suggests" to "AI does." Claude Code can run tests, commit code, refactor across files.</aside>
+</section>
+
+<!-- Slide 4: How It Works -->
+<section>
+  <h2>Under the Hood</h2>
+  <div class="flow">
+    <div class="box">You (natural language)</div>
+    <div class="arrow">&rarr;</div>
+    <div class="box active">Claude Code</div>
+    <div class="arrow">&rarr;</div>
+    <div class="box">Read / Edit / Bash / Search</div>
+    <div class="arrow">&rarr;</div>
+    <div class="box">Your Project</div>
+  </div>
+  <ul>
+    <li>Claude reads files and understands context</li>
+    <li>Proposes changes, <span class="green">asks for permission</span></li>
+    <li>Executes: edits files, runs commands, creates commits</li>
+    <li>You stay in control at every step</li>
+  </ul>
+  <aside class="notes">Key point: the permission model. Claude always asks before making changes.</aside>
+</section>
+
+<!-- Slide 5: Why Claude Code? -->
+<section>
+  <h2>Why Not Just ChatGPT / Copilot / Cursor?</h2>
+  <ul>
+    <li><span class="accent">Terminal-native</span> &mdash; works with any editor, any stack, any OS</li>
+    <li><span class="accent">Agentic</span> &mdash; multi-step reasoning, not one-shot suggestions</li>
+    <li><span class="accent">Project-aware</span> &mdash; CLAUDE.md gives persistent, shared context</li>
+    <li><span class="accent">Extensible</span> &mdash; hooks, commands, agent teams</li>
+    <li><span class="accent">No vendor lock-in</span> to any IDE</li>
+  </ul>
+  <aside class="notes">Not bashing other tools. Claude Code shines for complex, multi-file, agentic tasks.</aside>
+</section>
+
+<!-- Slide 6: What You'll Build -->
+<section>
+  <h2>Today's Mission</h2>
+  <ul class="checklist">
+    <li>Install and configure Claude Code</li>
+    <li>Write a CLAUDE.md for YOUR project</li>
+    <li>Set up hooks for automated quality checks</li>
+    <li>Create custom slash commands</li>
+    <li>See multi-agent orchestration in action</li>
+  </ul>
+  <p class="dim" style="margin-top:1em;">By the end: a fully configured AI dev environment you can use on Monday.</p>
+  <aside class="notes">By the end, you'll have a fully configured AI dev environment you can use on Monday.</aside>
+</section>
+
+<!-- Slide 7: Roadmap -->
+<section>
+  <h2>The Journey</h2>
+  <div class="flow">
+    <div class="box active">INSTALL<br><span class="dim">0:10-0:25</span></div>
+    <div class="arrow">&rarr;</div>
+    <div class="box">CONFIGURE<br><span class="dim">0:25-0:45</span></div>
+    <div class="arrow">&rarr;</div>
+    <div class="box">USE<br><span class="dim">0:45-1:10</span></div>
+    <div class="arrow">&rarr;</div>
+    <div class="box">CUSTOMIZE<br><span class="dim">1:10-1:30</span></div>
+    <div class="arrow">&rarr;</div>
+    <div class="box">BUILD<br><span class="dim">1:30-2:10</span></div>
+  </div>
+  <ul>
+    <li>Progressive difficulty &mdash; everyone starts together</li>
+    <li>"Level Up" challenges for those who want more</li>
+    <li>Assistants are here to help &mdash; raise your hand anytime</li>
+  </ul>
+  <aside class="notes">Reassure beginners. Excite experts with the advanced content coming.</aside>
+</section>
+
+<!-- Slide 8: Ground Rules -->
+<section>
+  <h2>How This Works</h2>
+  <ul>
+    <li>Follow along on your machine &mdash; this is <strong>hands-on</strong></li>
+    <li><span class="green">Green sticky</span> = I'm good &nbsp;&middot;&nbsp; <span class="red">Red sticky</span> = I need help</li>
+    <li>Questions anytime, or post to the shared Q&amp;A doc</li>
+    <li>If stuck: grab an assistant first</li>
+  </ul>
+  <aside class="notes">Distribute sticky notes if available. Set up the shared Q&A doc.</aside>
+</section>
+
+<!-- ==================== SECTION 2: INSTALLATION ==================== -->
+
+<!-- Slide 9: Section Header -->
+<section class="section-header" data-background-gradient="linear-gradient(135deg, #1a1b2e 0%, #1a2a1a 100%)">
+  <h2>Step 1: Installation</h2>
+  <div><span class="badge badge-beginner">Beginner</span></div>
+  <p class="dim" style="margin-top:1em;">~15 minutes</p>
+</section>
+
+<!-- Slide 10: Install Command -->
+<section>
+  <h2>One Command to Install</h2>
+  <pre><code class="language-bash">npm install -g @anthropic-ai/claude-code</code></pre>
+  <ul>
+    <li>Requires <code>Node.js >= 18</code></li>
+    <li>macOS: may need <code>sudo</code> for global install</li>
+    <li>Windows: use PowerShell as Admin, or <span class="accent">WSL2</span> (recommended)</li>
+  </ul>
+  <aside class="notes">Run this live. Show the output. Common fix is sudo on macOS or admin PowerShell on Windows.</aside>
+</section>
+
+<!-- Slide 11: Authentication -->
+<section>
+  <h2>Connecting to Claude</h2>
+  <ul>
+    <li><strong>Option A:</strong> Claude Pro/Max subscription (included with plan)</li>
+    <li><strong>Option B:</strong> API key &mdash; <code>export ANTHROPIC_API_KEY=sk-ant-...</code></li>
+    <li><strong>Option C:</strong> Workshop key (on your printed card)</li>
+  </ul>
+  <pre><code class="language-bash"># Just run claude -- first run triggers auth
+claude</code></pre>
+  <aside class="notes">For today, we've prepared workshop keys. No separate API subscription needed with Pro/Max.</aside>
+</section>
+
+<!-- Slide 12: First Interaction -->
+<section>
+  <h2>Hello, Claude</h2>
+  <pre><code class="language-bash">$ claude
+> What files are in this project and what do they do?</code></pre>
+  <ul>
+    <li>Claude reads your project files</li>
+    <li>Asks <span class="green">permission</span> before any action</li>
+    <li>Permission levels: Allow Once, Allow Session, Always Allow</li>
+  </ul>
+  <aside class="notes">Demo this live. Show the permission prompt. Explain the three levels.</aside>
+</section>
+
+<!-- Slide 13: Non-Interactive Mode -->
+<section>
+  <h2>Quick Tip: One-Shot Mode</h2>
+  <pre><code class="language-bash"># Ask a question without entering interactive mode
+claude -p "explain the main function in index.js"
+
+# Pipe input for quick analysis
+git diff | claude -p "review this diff"
+
+# Process files
+cat error.log | claude -p "what went wrong?"</code></pre>
+  <p class="dim">Great for scripting and CI integration.</p>
+  <aside class="notes">Experts love this. Great for scripting and CI integration.</aside>
+</section>
+
+<!-- Slide 14: Hands-On -->
+<section>
+  <div class="handson-label">HANDS-ON &middot; 10 MIN</div>
+  <h2>Your Turn: Install &amp; First Chat</h2>
+  <ul class="checklist">
+    <li>Install Claude Code</li>
+    <li>Authenticate with your workshop key</li>
+    <li>Ask Claude: "What is this project about?"</li>
+    <li>Try approving a permission request</li>
+  </ul>
+  <div class="checkpoint">You see the Claude Code prompt and got a response.</div>
+  <aside class="notes">Walk around. Most issues will be auth-related. Have backup keys ready.</aside>
+</section>
+
+<!-- ==================== SECTION 3: CLAUDE.MD ==================== -->
+
+<!-- Slide 15: Section Header -->
+<section class="section-header" data-background-gradient="linear-gradient(135deg, #1a1b2e 0%, #1a2a3a 100%)">
+  <h2>Step 2: CLAUDE.md</h2>
+  <h3 style="color:var(--text); font-weight:400;">Your AI's Instruction Manual</h3>
+  <div><span class="badge badge-beginner">Beginner</span> <span class="badge badge-intermediate">Intermediate</span></div>
+  <p class="dim" style="margin-top:1em;">~20 minutes</p>
+</section>
+
+<!-- Slide 16: The Problem -->
+<section>
+  <h2>Without CLAUDE.md</h2>
+  <ul>
+    <li>Claude doesn't know your <span class="red">coding style</span></li>
+    <li>Doesn't know your <span class="red">build commands</span></li>
+    <li>Doesn't know your <span class="red">architecture decisions</span></li>
+    <li>Every session starts from scratch</li>
+    <li>Team members get <span class="red">inconsistent results</span></li>
+  </ul>
+  <aside class="notes">Relatable problem. Every team has conventions that aren't in the code itself.</aside>
+</section>
+
+<!-- Slide 17: The Solution -->
+<section>
+  <h2>With CLAUDE.md</h2>
+  <ul>
+    <li><span class="green">Persistent instructions</span> loaded every session</li>
+    <li><span class="green">Shared with your team</span> via git</li>
+    <li>Claude follows YOUR rules, YOUR style, YOUR workflow</li>
+    <li>Think: <em>"onboarding docs for your AI teammate"</em></li>
+  </ul>
+  <p class="dim" style="margin-top:1.5em;">5 minutes of writing saves hours of corrections.</p>
+  <aside class="notes">This is the single most impactful feature.</aside>
+</section>
+
+<!-- Slide 18: Hierarchy -->
+<section>
+  <h2>Three Levels of CLAUDE.md</h2>
+  <div style="display:flex; flex-direction:column; gap:0.6em; margin-top:1em;">
+    <div style="background:#2a1a3a; border:1px solid var(--purple); border-radius:8px; padding:0.7em 1em;">
+      <code style="color:var(--purple);">./src/CLAUDE.md</code> &mdash; Subdirectory (component-specific)
+    </div>
+    <div style="background:#1a2a3a; border:1px solid var(--accent); border-radius:8px; padding:0.7em 1em;">
+      <code style="color:var(--accent);">./CLAUDE.md</code> &mdash; Project root (team-shared, in git)
+    </div>
+    <div style="background:#1a3a1a; border:1px solid var(--green); border-radius:8px; padding:0.7em 1em;">
+      <code style="color:var(--green);">~/.claude/CLAUDE.md</code> &mdash; Global (personal preferences)
+    </div>
+  </div>
+  <ul style="margin-top:1em;">
+    <li>All levels merge &mdash; more specific overrides more general</li>
+    <li>Project-level is the <strong>most important</strong> for teams</li>
+  </ul>
+  <aside class="notes">Global = personal ("I prefer single quotes"). Project = team ("We use Vitest"). Subdirectory = specialized.</aside>
+</section>
+
+<!-- Slide 19: Good vs Bad -->
+<section>
+  <h2>Writing Effective Instructions</h2>
+  <div class="columns">
+    <div class="col">
+      <h3 style="color:var(--red);">Bad</h3>
+      <ul>
+        <li>"Write good code"</li>
+        <li>"Be careful"</li>
+        <li>"Use best practices"</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3 style="color:var(--green);">Good</h3>
+      <ul>
+        <li>"Single quotes, 2-space indent, no semicolons"</li>
+        <li>"Run <code>npm test</code> before any commit"</li>
+        <li>"Routes in <code>src/routes/</code>, logic in <code>src/services/</code>"</li>
+      </ul>
+    </div>
+  </div>
+  <p class="dim" style="margin-top:1.5em;">Specific. Actionable. Scoped.</p>
+  <aside class="notes">Claude can't follow vague instructions any better than a new hire can.</aside>
+</section>
+
+<!-- Slide 20: Template -->
+<section>
+  <h2>Anatomy of a Great CLAUDE.md</h2>
+  <pre><code class="language-markdown"># Project: My App
+
+## Tech Stack
+- TypeScript, React 19, Vite, Vitest
+
+## Commands
+- Dev: `npm run dev`
+- Test: `npm test`
+- Lint: `npm run lint`
+
+## Code Style
+- Functional components only (no classes)
+- Use named exports
+- Max file length: 200 lines
+
+## Rules
+- NEVER modify package.json without asking
+- Always add tests for new functions</code></pre>
+  <aside class="notes">Walk through each section. This takes 5 minutes to write and saves hours.</aside>
+</section>
+
+<!-- Slide 21: Real-World Examples -->
+<section>
+  <h2>CLAUDE.md in the Wild</h2>
+  <ul>
+    <li><strong>Monorepo:</strong> "When in <code>packages/api</code>, run tests from that directory"</li>
+    <li><strong>Legacy:</strong> "This codebase uses jQuery. Do not introduce React."</li>
+    <li><strong>Team:</strong> "We use conventional commits: <code>feat:</code>, <code>fix:</code>, <code>docs:</code>"</li>
+    <li><strong>Security:</strong> "Never expose env vars in client-side code"</li>
+  </ul>
+  <p class="dim" style="margin-top:1.5em;">Real examples from production teams.</p>
+  <aside class="notes">These are real examples. The security rule is critical.</aside>
+</section>
+
+<!-- Slide 22: Live Demo -->
+<section>
+  <div class="demo-label">LIVE DEMO</div>
+  <h2>Creating a CLAUDE.md</h2>
+  <ul>
+    <li>Open starter project in terminal</li>
+    <li>Create CLAUDE.md with project-specific rules</li>
+    <li>Ask Claude to add a feature &mdash; observe it follows the rules</li>
+    <li>Break a rule intentionally &mdash; show Claude enforcing it</li>
+  </ul>
+  <p class="dim" style="margin-top:1em;">~4 minutes</p>
+  <aside class="notes">4-minute live demo. Have it pre-typed in a snippet for speed.</aside>
+</section>
+
+<!-- Slide 23: Hands-On -->
+<section>
+  <div class="handson-label">HANDS-ON &middot; 8 MIN</div>
+  <h2>Write Your CLAUDE.md</h2>
+  <ul class="checklist">
+    <li>Open the starter project</li>
+    <li>Create <code>CLAUDE.md</code> at the project root</li>
+    <li>Fill in: tech stack, commands, code style, rules</li>
+    <li>Test: ask Claude to create a file</li>
+  </ul>
+  <div class="checkpoint">Claude's output matches your CLAUDE.md instructions.</div>
+  <aside class="notes">Circulate and check files. Common mistake: being too vague. Help them be specific.</aside>
+</section>
+
+<!-- Slide 24: Pair Share -->
+<section data-background-gradient="linear-gradient(135deg, #1a1b2e 0%, #1a2a3a 100%)">
+  <h2>Compare Notes</h2>
+  <ul>
+    <li>Turn to your neighbor</li>
+    <li>Compare CLAUDE.md files</li>
+    <li>What did they include that you missed?</li>
+  </ul>
+  <p class="dim" style="margin-top:2em;">2 minutes &middot; Then we move on</p>
+  <aside class="notes">This surfaces ideas people missed and builds community.</aside>
+</section>
+
+<!-- ==================== SECTION 4: HOOKS ==================== -->
+
+<!-- Slide 25: Section Header -->
+<section class="section-header" data-background-gradient="linear-gradient(135deg, #1a1b2e 0%, #3a2a1a 100%)">
+  <h2>Step 3: Hooks</h2>
+  <h3 style="color:var(--text); font-weight:400;">Automated Reactions</h3>
+  <div><span class="badge badge-intermediate">Intermediate</span></div>
+  <p class="dim" style="margin-top:1em;">~15 minutes</p>
+</section>
+
+<!-- Slide 26: What Are Hooks? -->
+<section>
+  <h2>Shell Commands That Fire Automatically</h2>
+  <table>
+    <tr><th>Event</th><th>When</th><th>Use Case</th></tr>
+    <tr><td><code>PreToolUse</code></td><td>Before a tool runs</td><td>Block dangerous commands</td></tr>
+    <tr><td><code>PostToolUse</code></td><td>After a tool completes</td><td>Auto-lint, auto-format</td></tr>
+    <tr><td><code>Notification</code></td><td>Claude sends notification</td><td>Desktop alerts</td></tr>
+    <tr><td><code>Stop</code></td><td>Claude finishes its turn</td><td>Logging, cleanup</td></tr>
+  </table>
+  <div class="flow" style="margin-top:1em;">
+    <div class="box">Claude Action</div>
+    <div class="arrow">&rarr;</div>
+    <div class="box active">Hook Fires</div>
+    <div class="arrow">&rarr;</div>
+    <div class="box">Continue or Block</div>
+  </div>
+  <aside class="notes">Think of git hooks, but for AI actions. PreToolUse is like a pre-commit hook.</aside>
+</section>
+
+<!-- Slide 27: Where Hooks Live -->
+<section>
+  <h2>Configuration</h2>
+  <pre><code class="language-bash">.claude/settings.json     # project-level (commit to git)
+~/.claude/settings.json   # global (personal)</code></pre>
+  <ul>
+    <li>JSON format under the <code>"hooks"</code> key</li>
+    <li>Each hook has a <span class="accent">matcher</span> (which tool) and <span class="accent">command</span> (what to run)</li>
+    <li>PreToolUse hooks return JSON: <span class="green">allow</span>, <span class="red">block</span>, or modify</li>
+  </ul>
+  <aside class="notes">Project-level hooks are shared with the team via git.</aside>
+</section>
+
+<!-- Slide 28: Hook Anatomy -->
+<section>
+  <h2>Anatomy of a Hook</h2>
+  <pre><code class="language-json">{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "command": "npx eslint --fix $CLAUDE_FILE_PATH"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "command": "/path/to/safety-check.sh"
+      }
+    ]
+  }
+}</code></pre>
+  <ul>
+    <li><code>matcher</code>: regex against tool name (Write, Edit, Bash...)</li>
+    <li><code>$CLAUDE_FILE_PATH</code>: the file being operated on</li>
+  </ul>
+  <aside class="notes">The matcher uses regex, so Write|Edit matches either tool.</aside>
+</section>
+
+<!-- Slide 29: Blocking Hooks -->
+<section>
+  <h2>PreToolUse: The Safety Net</h2>
+  <pre><code class="language-bash">#!/bin/bash
+# safety-check.sh -- block dangerous commands
+INPUT=$(cat -)
+COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // empty')
+
+if echo "$COMMAND" | grep -qE 'rm -rf|DROP TABLE|format'; then
+  echo '{"decision":"block","reason":"Dangerous command blocked"}'
+else
+  echo '{"decision":"allow"}'
+fi</code></pre>
+  <p class="dim">Powerful for teams. Prevent accidental destructive operations.</p>
+  <aside class="notes">The hook sees the full command before it runs.</aside>
+</section>
+
+<!-- Slide 30: Practical Ideas -->
+<section>
+  <h2>Hooks You'll Actually Use</h2>
+  <ul>
+    <li><span class="accent">Auto-format:</span> Run Prettier/ESLint after every file edit</li>
+    <li><span class="accent">Security scan:</span> Block commits containing secrets or API keys</li>
+    <li><span class="accent">Notification:</span> Desktop alert when a long task completes</li>
+    <li><span class="accent">Test runner:</span> Auto-run related tests after file changes</li>
+    <li><span class="accent">Logging:</span> Record all Claude actions for audit</li>
+  </ul>
+  <p class="dim" style="margin-top:1em;">Start with auto-format -- highest value, lowest risk.</p>
+  <aside class="notes">Start with auto-format -- it's the highest-value, lowest-risk hook.</aside>
+</section>
+
+<!-- Slide 31: Demo -->
+<section>
+  <div class="demo-label">LIVE DEMO</div>
+  <h2>Hooks in Action</h2>
+  <ul>
+    <li>Add PostToolUse lint hook to <code>settings.json</code></li>
+    <li>Ask Claude to create a file with style issues</li>
+    <li>Watch hook auto-fix the style</li>
+    <li>Add PreToolUse safety hook</li>
+    <li>Ask Claude to run a "dangerous" command &mdash; blocked!</li>
+  </ul>
+  <p class="dim">~5 minutes</p>
+  <aside class="notes">5-minute demo. Pre-prepare the hook scripts.</aside>
+</section>
+
+<!-- Slide 32: Hands-On -->
+<section>
+  <div class="handson-label">HANDS-ON &middot; 5 MIN</div>
+  <h2>Add a Hook</h2>
+  <ul class="checklist">
+    <li>Create <code>.claude/settings.json</code> in your project</li>
+    <li>Add the PostToolUse ESLint hook</li>
+    <li>Test: ask Claude to write a file</li>
+  </ul>
+  <div class="checkpoint">You see ESLint output after Claude edits a file.</div>
+  <aside class="notes">Have the JSON snippet ready to paste. Common issue: file path for settings.json.</aside>
+</section>
+
+<!-- ==================== SECTION 5: SLASH COMMANDS ==================== -->
+
+<!-- Slide 33: Section Header -->
+<section class="section-header" data-background-gradient="linear-gradient(135deg, #1a1b2e 0%, #2a2a1a 100%)">
+  <h2>Step 4: Slash Commands</h2>
+  <h3 style="color:var(--text); font-weight:400;">Your Custom Toolkit</h3>
+  <div><span class="badge badge-intermediate">Intermediate</span></div>
+  <p class="dim" style="margin-top:1em;">~10 minutes</p>
+</section>
+
+<!-- Slide 34: What Are Slash Commands? -->
+<section>
+  <h2>Custom Commands for Repeatable Workflows</h2>
+  <ul>
+    <li>Markdown files in <code>.claude/commands/</code> (project) or <code>~/.claude/commands/</code> (global)</li>
+    <li>Invoke with <code class="accent">/command-name</code> in Claude Code</li>
+    <li>Template with <code>$ARGUMENTS</code> placeholder</li>
+    <li>Built-in: <code>/init</code>, <code>/compact</code>, <code>/review</code></li>
+  </ul>
+  <p class="dim" style="margin-top:1em;">Think: saved prompts with superpowers. Team-shared via git.</p>
+  <aside class="notes">Think of them as saved prompts with superpowers.</aside>
+</section>
+
+<!-- Slide 35: Creating a Command -->
+<section>
+  <h2>Example: /review Command</h2>
+  <pre><code class="language-markdown"># File: .claude/commands/review.md
+
+Review the following file for:
+1. Bugs and logic errors
+2. Security vulnerabilities (OWASP top 10)
+3. Performance issues
+4. Code style violations per our CLAUDE.md
+
+File to review: $ARGUMENTS
+
+Provide findings as a numbered list with severity
+(critical/warning/info) and suggested fixes.</code></pre>
+  <p style="margin-top:0.5em;">Usage: <code>/review src/auth/login.ts</code></p>
+  <aside class="notes">$ARGUMENTS gets replaced with whatever you type after the command name.</aside>
+</section>
+
+<!-- Slide 36: More Ideas -->
+<section>
+  <h2>Commands Your Team Will Love</h2>
+  <ul>
+    <li><code>/test-gen &lt;file&gt;</code> &mdash; Generate unit tests for a file</li>
+    <li><code>/explain &lt;file&gt;</code> &mdash; Explain code for onboarding</li>
+    <li><code>/migrate &lt;desc&gt;</code> &mdash; Generate a database migration</li>
+    <li><code>/api-doc &lt;endpoint&gt;</code> &mdash; Generate API documentation</li>
+    <li><code>/security-scan</code> &mdash; Security review on recent changes</li>
+  </ul>
+  <p class="dim" style="margin-top:1em;">The best commands encode tribal knowledge.</p>
+  <aside class="notes">"How does our team do X?" becomes a command.</aside>
+</section>
+
+<!-- Slide 37: Demo -->
+<section>
+  <div class="demo-label">LIVE DEMO</div>
+  <h2>Creating &amp; Using Slash Commands</h2>
+  <ul>
+    <li>Create <code>.claude/commands/</code> directory</li>
+    <li>Write <code>review.md</code> command file</li>
+    <li>Use <code>/review src/index.ts</code> in Claude Code</li>
+    <li>Show the structured review output</li>
+  </ul>
+  <p class="dim">~4 minutes</p>
+  <aside class="notes">Quick and impactful demo.</aside>
+</section>
+
+<!-- Slide 38: Hands-On -->
+<section>
+  <div class="handson-label">HANDS-ON &middot; 3 MIN</div>
+  <h2>Create a Slash Command</h2>
+  <ul class="checklist">
+    <li>Create <code>.claude/commands/</code> in your project</li>
+    <li>Write at least one command</li>
+    <li>Test it with <code>/your-command &lt;argument&gt;</code></li>
+  </ul>
+  <div class="checkpoint">Your custom command works and produces useful output.</div>
+  <aside class="notes">Fast exercise. They have the pattern from the demo.</aside>
+</section>
+
+<!-- ==================== BREAK ==================== -->
+
+<!-- Slide 39: Break -->
+<section class="section-header" data-background-gradient="linear-gradient(135deg, #1a1b2e 0%, #1a1a1a 100%)">
+  <h2>5-Minute Break</h2>
+  <p style="font-size:1em; color:var(--dim); margin-top:1em;">Stretch &middot; Grab a drink &middot; Catch up</p>
+  <p style="font-size:0.8em; color:var(--dim); margin-top:2em;">Caught up? Explore: <code>claude --help</code></p>
+  <aside class="notes">Use this time to check on anyone struggling. Reset energy for the advanced section.</aside>
+</section>
+
+<!-- ==================== SECTION 6: AGENT TEAMS ==================== -->
+
+<!-- Slide 40: Section Header -->
+<section class="section-header" data-background-gradient="linear-gradient(135deg, #1a1b2e 0%, #2a1a3a 100%)">
+  <h2>Step 5: Agent Teams</h2>
+  <h3 style="color:var(--text); font-weight:400;">Multi-Agent Orchestration</h3>
+  <div><span class="badge badge-advanced">Advanced</span></div>
+  <p class="dim" style="margin-top:1em;">~15 minutes</p>
+</section>
+
+<!-- Slide 41: The Scaling Problem -->
+<section>
+  <h2>When One Agent Isn't Enough</h2>
+  <ul>
+    <li>Context windows have limits</li>
+    <li>Some tasks have <span class="accent">independent parallel subtasks</span></li>
+    <li>Research and implementation can happen simultaneously</li>
+    <li>Complex refactors touch dozens of files</li>
+  </ul>
+  <aside class="notes">This is the frontier. Most people haven't seen this yet, even experts.</aside>
+</section>
+
+<!-- Slide 42: How It Works -->
+<section>
+  <h2>Orchestration Model</h2>
+  <div style="text-align:center; margin:1em 0;">
+    <div class="flow" style="flex-direction:column; gap:0.8em;">
+      <div class="box active" style="font-size:1em; padding:0.6em 2em;">Lead Agent (coordinator)</div>
+      <div style="display:flex; gap:1em; justify-content:center;">
+        <div class="arrow" style="transform:rotate(135deg);">&rarr;</div>
+        <div class="arrow">&darr;</div>
+        <div class="arrow" style="transform:rotate(-135deg);">&rarr;</div>
+      </div>
+      <div style="display:flex; gap:1em; justify-content:center;">
+        <div class="box">Research</div>
+        <div class="box">Implementation</div>
+        <div class="box">Testing</div>
+      </div>
+    </div>
+  </div>
+  <ul>
+    <li>Lead agent breaks down the problem</li>
+    <li>Worker agents execute <span class="accent">in parallel</span></li>
+    <li>Results flow back for integration</li>
+  </ul>
+  <aside class="notes">Think project manager + specialists. The lead delegates, doesn't do all the work.</aside>
+</section>
+
+<!-- Slide 43: Task System -->
+<section>
+  <h2>Coordination Primitives</h2>
+  <pre><code class="language-text">TaskCreate   -- Define a subtask with description + dependencies
+TaskUpdate   -- Mark tasks in_progress / completed
+TaskList     -- See all tasks and their status
+TaskGet      -- Get full details of a specific task
+SendMessage  -- Communicate between agents</code></pre>
+  <p class="dim" style="margin-top:1em;">Built-in tools. Claude Code manages them when you use the Agent tool.</p>
+  <aside class="notes">You don't write this code -- Claude Code manages it when you use the Agent tool.</aside>
+</section>
+
+<!-- Slide 44: When to Use -->
+<section>
+  <h2>When to Use Agent Teams</h2>
+  <div class="columns">
+    <div class="col">
+      <h3 style="color:var(--green);">Use When</h3>
+      <ul>
+        <li>Large refactors (10+ files)</li>
+        <li>Research-heavy tasks</li>
+        <li>Parallel independent work</li>
+        <li>Code gen + test gen simultaneously</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3 style="color:var(--red);">Skip When</h3>
+      <ul>
+        <li>Single-file edits</li>
+        <li>Quick questions</li>
+        <li>Small projects</li>
+        <li>Heavily sequential work</li>
+      </ul>
+    </div>
+  </div>
+  <p class="dim" style="margin-top:1em;">Don't over-engineer. Most tasks don't need multi-agent.</p>
+  <aside class="notes">But when they do, it's transformative.</aside>
+</section>
+
+<!-- Slide 45: Demo -->
+<section>
+  <div class="demo-label">LIVE DEMO</div>
+  <h2>Agent Team Refactoring</h2>
+  <p style="color:var(--dim); font-style:italic; margin-bottom:0.8em;">"Refactor this Express app: convert 5 route files from callbacks to async/await, update tests, update docs"</p>
+  <ul>
+    <li>Lead agent analyzes the codebase</li>
+    <li>Creates tasks for each file + tests + docs</li>
+    <li>Worker agents pick up tasks in parallel</li>
+    <li>Lead agent verifies and integrates</li>
+  </ul>
+  <p class="dim">~8 minutes</p>
+  <aside class="notes">This is the wow moment. Pre-prepare the demo project. Have a recording as backup.</aside>
+</section>
+
+<!-- Slide 46: Think-Pair-Share -->
+<section data-background-gradient="linear-gradient(135deg, #1a1b2e 0%, #2a1a3a 100%)">
+  <h2>Your Turn to Think</h2>
+  <ul>
+    <li>Think of a task from <strong>your real work</strong> that would benefit from agent teams</li>
+    <li>Share with your neighbor</li>
+    <li>We'll hear 2&ndash;3 examples</li>
+  </ul>
+  <p class="dim" style="margin-top:2em;">2 minutes</p>
+  <aside class="notes">Bridges abstract to concrete. Helps them see real applications.</aside>
+</section>
+
+<!-- ==================== SECTION 7: HANDS-ON PROJECT ==================== -->
+
+<!-- Slide 47: Section Header -->
+<section class="section-header" data-background-gradient="linear-gradient(135deg, #1a1b2e 0%, #1a3a2a 100%)">
+  <h2>Mission: Build It</h2>
+  <div><span class="badge badge-all">All Levels</span></div>
+  <p class="dim" style="margin-top:1em;">~40 minutes</p>
+</section>
+
+<!-- Slide 48: Project Overview -->
+<section>
+  <h2>Your Mission</h2>
+  <ul>
+    <li>Open the starter project &mdash; <code>DevTool</code> CLI utility</li>
+    <li>Use Claude Code to build features, configure tools, and ship</li>
+    <li>Three checkpoints &mdash; go as far as you can</li>
+    <li>Assistants are roaming &mdash; ask for help</li>
+  </ul>
+  <pre><code class="language-bash">cp -r project ~/claude-workshop/devtool
+cd ~/claude-workshop/devtool
+npm install
+claude</code></pre>
+  <aside class="notes">Read the checkpoint descriptions. Set the timer visible on screen.</aside>
+</section>
+
+<!-- Slide 49: Checkpoints -->
+<section>
+  <h2>Checkpoints</h2>
+  <div class="progress-track">
+    <div class="cp" style="border-color:var(--green);">
+      <h3 style="color:var(--green);">CP1 &middot; Beginner</h3>
+      <p>Write CLAUDE.md<br>Implement core feature with Claude Code</p>
+      <p style="color:var(--green); margin-top:0.5em;">~15 min</p>
+    </div>
+    <div class="cp" style="border-color:var(--orange);">
+      <h3 style="color:var(--orange);">CP2 &middot; Intermediate</h3>
+      <p>Add hooks (auto-lint)<br>Create a slash command</p>
+      <p style="color:var(--orange); margin-top:0.5em;">~10 min</p>
+    </div>
+    <div class="cp" style="border-color:var(--purple);">
+      <h3 style="color:var(--purple);">CP3 &middot; Advanced</h3>
+      <p>Multi-file refactor<br>Test generation<br>Agent-style delegation</p>
+      <p style="color:var(--purple); margin-top:0.5em;">~10 min</p>
+    </div>
+  </div>
+  <aside class="notes">Start the 40-minute timer. Circulate actively. Check in at 15 and 30 minutes.</aside>
+</section>
+
+<!-- Slide 50: Progress Board -->
+<section class="section-header" data-background-gradient="linear-gradient(135deg, #1a1b2e 0%, #1a3a2a 100%)">
+  <h2>Progress Board</h2>
+  <div class="progress-track" style="max-width:800px; margin:1em auto;">
+    <div class="cp" style="border-color:var(--green); text-align:center; min-height:120px;">
+      <h3 style="color:var(--green);">CP1</h3>
+      <p style="font-size:2em; color:var(--green);">_</p>
+    </div>
+    <div class="cp" style="border-color:var(--orange); text-align:center; min-height:120px;">
+      <h3 style="color:var(--orange);">CP2</h3>
+      <p style="font-size:2em; color:var(--orange);">_</p>
+    </div>
+    <div class="cp" style="border-color:var(--purple); text-align:center; min-height:120px;">
+      <h3 style="color:var(--purple);">CP3</h3>
+      <p style="font-size:2em; color:var(--purple);">_</p>
+    </div>
+  </div>
+  <p class="dim">Update live as participants complete checkpoints</p>
+  <aside class="notes">Update this live as people report completion. Creates momentum.</aside>
+</section>
+
+<!-- ==================== SECTION 8: WRAP-UP ==================== -->
+
+<!-- Slide 51: Showcase -->
+<section>
+  <h2>Show &amp; Tell</h2>
+  <ul>
+    <li>2&ndash;3 volunteers: <strong>60 seconds</strong> each</li>
+    <li>What did you build?</li>
+    <li>What surprised you?</li>
+  </ul>
+  <p class="dim" style="margin-top:2em;">Volunteers picked during the hands-on phase.</p>
+  <aside class="notes">Prioritize diverse experiences -- beginner success + expert discovery.</aside>
+</section>
+
+<!-- Slide 52: Key Takeaways -->
+<section>
+  <h2>What You Learned Today</h2>
+  <ul class="checklist">
+    <li class="done">Install Claude Code and authenticate</li>
+    <li class="done"><strong>CLAUDE.md</strong> &mdash; persistent, team-shared AI instructions</li>
+    <li class="done"><strong>Hooks</strong> &mdash; automated quality checks and safety nets</li>
+    <li class="done"><strong>Slash commands</strong> &mdash; repeatable custom workflows</li>
+    <li class="done"><strong>Agent teams</strong> &mdash; multi-agent orchestration</li>
+  </ul>
+  <aside class="notes">"You now have a complete AI-powered development toolkit."</aside>
+</section>
+
+<!-- Slide 53: Homework -->
+<section>
+  <h2>What to Do Monday Morning</h2>
+  <ul>
+    <li><span class="accent">1.</span> Add a CLAUDE.md to your main project at work</li>
+    <li><span class="accent">2.</span> Set up one hook (start with auto-lint)</li>
+    <li><span class="accent">3.</span> Create one slash command your team will use</li>
+    <li><span class="accent">4.</span> Commit your CLAUDE.md &mdash; share it with your team</li>
+  </ul>
+  <aside class="notes">Concrete next steps. CLAUDE.md is the highest-impact action.</aside>
+</section>
+
+<!-- Slide 54: Resources -->
+<section>
+  <h2>Keep Learning</h2>
+  <ul>
+    <li><span class="accent">Docs:</span> docs.anthropic.com/claude-code</li>
+    <li><span class="accent">GitHub:</span> github.com/anthropics/claude-code</li>
+    <li><span class="accent">Community:</span> Discord / Forum</li>
+    <li><span class="accent">Workshop repo:</span> Take it home and keep building</li>
+  </ul>
+  <p class="dim" style="margin-top:2em;">[QR codes for resources + feedback form go here]</p>
+  <aside class="notes">The workshop repo has all exercises, solutions, and reference material.</aside>
+</section>
+
+<!-- Slide 55: Thank You -->
+<section class="section-header" data-background-gradient="linear-gradient(135deg, #1a1b2e 0%, #0d1025 50%, #1a2040 100%)">
+  <h2 style="font-size:2.2em;">Go Build Amazing Things</h2>
+  <p style="font-size:1em; color:var(--dim); margin-top:1em;">Thank you for your time and energy</p>
+  <p style="font-size:0.85em; color:var(--dim); margin-top:0.5em;">Thanks to the assistants</p>
+  <p style="font-size:0.9em; color:var(--accent); margin-top:2em;">Feedback form &rarr; [QR code]</p>
+  <aside class="notes">"You now have an AI teammate that knows your codebase, follows your rules, and scales with your ambition."</aside>
+</section>
+
+</div><!-- /slides -->
+</div><!-- /reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+Reveal.initialize({
+  hash: true,
+  slideNumber: 'c/t',
+  width: 1280,
+  height: 720,
+  margin: 0.08,
+  center: false,
+  transition: 'slide',
+  transitionSpeed: 'default',
+  backgroundTransition: 'fade',
+  plugins: [RevealHighlight, RevealNotes],
+  highlight: { highlightOnLoad: true }
+});
+</script>
+</body>
+</html>

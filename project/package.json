@@ -1,0 +1,17 @@
+{
+  "name": "devtool",
+  "version": "1.0.0",
+  "description": "A developer utility CLI tool - Claude Code Workshop project",
+  "type": "module",
+  "main": "src/cli.js",
+  "bin": {
+    "devtool": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test tests/**/*.test.js",
+    "format": "node --check src/**/*.js && echo 'Syntax OK'"
+  },
+  "keywords": ["cli", "developer-tools", "workshop"],
+  "license": "MIT"
+}
